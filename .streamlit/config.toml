@@ -1,0 +1,19 @@
+# Tema de la aplicación (debe ir en la carpeta .streamlit junto a app.py)
+[theme]
+base = "light"
+primaryColor = "#D73333"
+backgroundColor = "#f4f4f4"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#111111"
+baseRadius = "medium"
+
+[global]
+# Los filtros restauran su valor al volver a una sección (ver widget() en app_.py)
+disableWidgetStateDuplicationWarning = true
+
+[client]
+toolbarMode = "viewer"
+
+[server]
+# Sirve las fotos de cabecera de la carpeta static (app/static/...)
+enableStaticServing = true

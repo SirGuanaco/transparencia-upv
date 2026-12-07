@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Fotos originales (la app usa las versiones reducidas de static/)
+FondosUPV/
+marca_upv.jpeg
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secretos de Streamlit (nunca subirlos)
+.streamlit/secrets.toml
+
+# Paquetes comprimidos
+*.zip
