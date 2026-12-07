@@ -165,7 +165,7 @@ header[data-testid="stHeader"] {{
 .upv-hero {{ color: #fff; border-radius: 8px; padding: 30px 32px; margin-bottom: 18px;
     min-height: 170px; display: flex; flex-direction: column; justify-content: flex-end;
     background: linear-gradient(100deg, rgba(164,14,14,.95) 0%, rgba(215,51,51,.85) 45%,
-        rgba(17,17,17,.20) 100%), var(--foto, none) center / cover no-repeat, {ROJO_UPV}; }}
+        rgba(17,17,17,.20) 100%), var(--foto, none), {ROJO_UPV}; }}
 .upv-hero.grande {{ min-height: 300px; padding: 40px 40px; }}
 .upv-hero.grande h1 {{ font-size: 2.5rem; max-width: 900px; }}
 .upv-hero h1 {{ color: #fff !important; font-size: 2rem; margin: 12px 0 6px 0; padding: 0;
@@ -237,21 +237,31 @@ def grafico(fig, contenedor=None, **kwargs):
     return destino.plotly_chart(fig, theme=None, width="stretch", **kwargs)
 
 
+ORIGENES_FOTOS = [
+    "app/static/",
+    "https://raw.githubusercontent.com/SirGuanaco/transparencia-upv/main/static/",
+]
+
+
 def cabecera(titulo, descripcion, etiqueta="Transparencia UPV", foto=None, grande=False):
     """Banda de cabecera de cada sección, con una foto del campus de fondo.
 
     foto: nombre de una imagen de la carpeta static (p. ej. "inicio.jpg").
     """
     aplicar_demo(foto)      # valores de la demo, la primera vez que se entra
-    estilo = f' style="--foto: url(\'app/static/{foto}\')"' if foto else ""
     clase = "upv-hero grande" if grande else "upv-hero"
-    # Fondo de la página: otra foto del campus, en gris y muy tenue
-    fondo = ""
+    estilo, fondo = "", ""
     if foto:
+        # Cada foto se pide a dos sitios: a la carpeta static de la app y, por si
+        # el servidor no la sirve (Streamlit Cloud), al repositorio de GitHub.
+        # Se dibujan una encima de otra: basta con que cargue una de las dos.
+        def capas(nombre, ajuste):
+            return ", ".join(f"url('{origen}{nombre}') {ajuste}" for origen in ORIGENES_FOTOS)
+        estilo = f' style="--foto: {capas(foto, "center / cover no-repeat")}"'
         fondo = ('<style>[data-testid="stAppViewContainer"] { background: '
                  'linear-gradient(180deg, rgba(244,244,244,.62) 0%, rgba(244,244,244,.72) 45%, '
                  'rgba(244,244,244,.82) 100%), '
-                 f'url("app/static/fondo_{foto}") center top / cover no-repeat fixed, '
+                 f'{capas("fondo_" + foto, "center top / cover no-repeat fixed")}, '
                  '#f4f4f4 !important; }</style>')
     st.markdown(
         f'{fondo}<div class="{clase}"{estilo}>'
